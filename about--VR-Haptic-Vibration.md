@@ -24,4 +24,36 @@
 ```
                예를 들어 160Hz에 진동 세기 100이라는 것을 표현하려면 160,0,160,0,160,0 ....  
                106Hz에 진동세기 50을 표현하려면 50,0,0,50,0,0,50,0,0.....  
+```  
+
+  
+  
+---------------------------------------------------
+
+# Oculus TOUCH’s Haptic Vibration 
+
+   *  Oculus TOUCH provide both non-buffered vibrations and buffered vibrations. In this article, we are focusing on buffered vibrations only.
+
+       * Summary of buffered vibrations 
+
+          - We usually uses buffered Haptics when we handle delicately those vibrations. With that buffered haptics has a functions to save 255 vibration data on Oculus TOUCH buffer. 
+  In short, maximum buffer size are 256 bytes then every 0.8 sec they need next vibration data to execute continuous vibrations. 
+
+          -  As we see from vibrations Hz value, Oculus TOUCH can create maximum 320 per minute vibrations. Within those 320Hz, In addition to the generated 320 Hz, this value can be vibrated at 160 Hz divided by 2, 106 HZ divided by 3, 80 Hz divided by 4, and 64 Hz divided by 5.
+
+
+# Creating Haptic Vibration data
+  *  Oculus TOUCH has a vibration value from 0 to maximum 255 intensity. And ths vibration of this intensity will vibrate up to 320 times per second depending on the selected Hz.
+
+ When converting these vibrations into data, it becomes a form that lists the intensity values ​​of the vibrations. If you want to make a 320Hz vibration with a vibration intensity of 200, you can list the number 200 for 320 times.
+
+  The data formation rules that can be confirmed are below
+    
+      * The vibration data values ​​are listed based on 320 Hz. In other words, the default is to list 320 values ​​per second. 
+      * All values ​​shown as data indicate the intensity of vibration.
+      * If you want to decrease Hz, include 0 between each. 
+
+```
+       For example, if you want create vibration intensity 100 and 160Hz, you need to set data 160,0,160,0,160,0 ....
+        if you want to create vibration intensity 50 and 106Hz, you need to set data as 160,0,160,0,160,0 ....
 ```
