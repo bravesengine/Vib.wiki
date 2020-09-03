@@ -26,3 +26,27 @@
    *  저장 기본 데이터  
        완성된 진동 데이터 값은 화면에 보이는 사인파 형태의 모습과 실질적으로 사용되는 진동 숫자 데이터로 볼 수 있음. 편의를 위해 사인파와 진동 데이터관련 테스트 값이 같이 포함된 json 파일을 개발하였으며, 사용자는 이 파일을 통해 수월하게 진동 데이터 값을 추출하고 본인이 개발하는 프로젝트에 본 진동 데이터를 적용할 수 있음.  
 
+  
+--------------------------------------------------
+
+# Basic function of Editor
+
+  * Copy/Paste/Delete Data  
+     Uses the same function as normal editing functions. Based on selected location on screen, this function can be executed differently. When pasting or cutting data, there is a problem that the position of the enlarged screen changes, but the method of maintaining the enlarged size currently used is used. 
+
+   * Edit Amplitude and Hz  
+      Use the arrow keys to change the magnitude of the amplitude and allow the Hz to change. The size of the vibration varies depending on the size of the selected column (because of the calculation time), but this will be best way to be the most appropriate for the overall graphic expression and is used as it is. In case of Hz change, the movement of the screen may feel a bit rough because it uses a configuration that is pushed and pulled one by one, but it is most reasonable in use.  
+
+
+   * Revert Data  
+       Each data value is stored in a buffer to restore. For the convenience of modification, a history function is inserted to remember the actions performed for each sequence. It is possible to grasp the history of actions and restore, recall, and modify the history to the maximum extent allowed by the memory.  
+
+
+   * Play Vibration data and repeat function  
+        The sine curve drawn on the screen exists as a graph on the screen, but it is converted into vibration text data necessary for vibration on the system. When the vibration value is played, the value converted to text data is transmitted from the HMD to the touch controller to cause vibration. Before the vibration data is transmitted, the sequence of grasping the controller status selected by the user is executed and there is vibration in the active device.
+This device contains only 0.8 seconds of data per transmission. If you want to play data larger than 0.8 seconds, you need to divide the data into 0.8 seconds and quickly change the buffer value, and then transfer>loading>play. The sequence related to this step is designed to judge as soon as the given data is loaded, so that there is no error during loading.
+e. Zoom in/out Vibration data graph
+The sine wave expressed on the screen should be easy to enlarge and reduce for the convenience of developing the waveform to be created. We have developed a function that allows you to quickly zoom in and out through the mouse wheel, and the left and right scroll bars are placed at the top of the screen to quickly explore the expanded screen.
+
+   * Saving default data  
+       The completed vibration data value can be viewed as the sine wave shape shown on the screen and the vibration data value used. For convenience, we developed a json file that contains test values related to sine waves and vibration data, and users can easily extract vibration data values and apply this vibration data to their own projects through this file.
